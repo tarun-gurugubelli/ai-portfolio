@@ -1,0 +1,319 @@
+<app-ai-intro></app-ai-intro>
+
+<div class="min-h-screen bg-background relative">
+  <app-particle-background></app-particle-background>
+  <app-scroll-progress></app-scroll-progress>
+
+  <!-- Navigation -->
+  <nav
+    [class]="isScrolled()
+      ? 'fixed top-0 w-full z-40 transition-all duration-300 bg-background/95 backdrop-blur-md border-b border-border'
+      : 'fixed top-0 w-full z-40 transition-all duration-300 bg-background/70 backdrop-blur-sm'"
+  >
+    <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Logo mark -->
+      <button (click)="scrollTo('hero')" class="font-mono text-xs tracking-[0.3em] text-muted-foreground hover:text-foreground transition-colors uppercase">
+        Tarun.AI
+      </button>
+
+      <!-- Desktop links -->
+      <div class="hidden md:flex items-center gap-8">
+        @for (link of [['about','About'],['skills','Skills'],['projects','Projects'],['experience','Experience'],['contact','Contact']]; track link[0]) {
+          <a
+            (click)="scrollTo(link[0])"
+            class="font-mono text-xs tracking-wider text-muted-foreground hover:text-foreground transition-colors cursor-pointer uppercase"
+          >{{ link[1] }}</a>
+        }
+        <app-theme-toggle></app-theme-toggle>
+      </div>
+
+      <!-- Mobile -->
+      <div class="md:hidden flex items-center gap-2">
+        <app-theme-toggle></app-theme-toggle>
+        <button (click)="toggleMenu()" class="p-2 text-muted-foreground hover:text-foreground transition-colors">
+          @if (isMobileMenuOpen()) {
+            <lucide-icon name="x" [size]="20"></lucide-icon>
+          } @else {
+            <lucide-icon name="menu" [size]="20"></lucide-icon>
+          }
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div [class]="isMobileMenuOpen() ? 'md:hidden border-t border-border' : 'md:hidden hidden'">
+      <div class="container mx-auto px-6 py-4 flex flex-col gap-4">
+        @for (link of [['about','About'],['skills','Skills'],['projects','Projects'],['experience','Experience'],['contact','Contact']]; track link[0]) {
+          <a (click)="scrollTo(link[0])" class="font-mono text-xs tracking-wider text-muted-foreground hover:text-foreground transition-colors cursor-pointer uppercase">
+            {{ link[1] }}
+          </a>
+        }
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ─────────────────────────────────────────────────────── -->
+  <section id="hero" class="min-h-screen flex items-center pt-20 pb-16 px-6 relative z-10">
+    <div class="container mx-auto">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+
+        <!-- Left: content -->
+        <div class="lg:col-span-7 order-2 lg:order-1 space-y-7">
+          <p class="font-mono text-[10px] tracking-[0.5em] text-muted-foreground uppercase">
+            AI Engineer &amp; Full-Stack Developer
+          </p>
+
+          <h1 class="text-5xl sm:text-6xl md:text-7xl font-black leading-[1.0] tracking-tight">
+            Tarun<br />Gurugubelli
+          </h1>
+
+          <p class="text-base text-muted-foreground leading-relaxed max-w-md">
+            Building intelligent systems with LLMs, RAG pipelines, and agentic AI —
+            combined with 4&plus; years of full-stack expertise to deliver end-to-end
+            AI-powered applications.
+          </p>
+
+          <div class="flex flex-wrap gap-3">
+            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+              <button class="inline-flex items-center gap-2 h-10 px-6 bg-foreground text-background text-sm font-medium rounded-none hover:opacity-75 transition-opacity">
+                <lucide-icon name="download" [size]="14"></lucide-icon>
+                Resume
+              </button>
+            </a>
+            <button
+              (click)="scrollTo('contact')"
+              class="inline-flex items-center h-10 px-6 border border-border text-sm font-medium rounded-none hover:bg-muted transition-colors"
+            >
+              Get In Touch
+            </button>
+          </div>
+
+          <div class="flex items-center gap-6 pt-1">
+            <a href="https://github.com/tarun-gurugubelli" target="_blank" rel="noopener noreferrer"
+               class="text-muted-foreground hover:text-foreground transition-colors">
+              <lucide-icon name="code-2" [size]="20"></lucide-icon>
+            </a>
+            <a href="https://linkedin.com/in/tarun-gurugubelli" target="_blank" rel="noopener noreferrer"
+               class="text-muted-foreground hover:text-foreground transition-colors">
+              <lucide-icon name="briefcase-business" [size]="20"></lucide-icon>
+            </a>
+            <a href="mailto:tarungurugubelli@outlook.com?subject=Hello"
+               class="text-muted-foreground hover:text-foreground transition-colors">
+              <lucide-icon name="mail" [size]="20"></lucide-icon>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: profile image -->
+        <div class="lg:col-span-5 order-1 lg:order-2 flex justify-center lg:justify-end">
+          <div class="relative">
+            <!-- Offset frame decoration -->
+            <div class="absolute top-4 left-4 right-0 bottom-0 border border-border"></div>
+            <img
+              src="/tarun.png"
+              alt="Tarun Gurugubelli"
+              class="relative w-60 h-60 md:w-72 md:h-72 object-cover grayscale"
+            />
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT ─────────────────────────────────────────────────────── -->
+  <section id="about" class="py-20 px-6 bg-muted/40 relative z-10">
+    <div class="container mx-auto">
+      <div class="mb-3 font-mono text-[10px] tracking-[0.4em] text-muted-foreground uppercase">01 / About</div>
+      <h2 class="text-3xl font-black mb-10">About Me</h2>
+
+      <!-- Stats grid — connected boxes -->
+      <div class="grid grid-cols-2 md:grid-cols-4 border border-border divide-x mb-12">
+        <div class="p-6 text-center">
+          <div class="text-4xl font-black mb-1">3+</div>
+          <div class="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">AI Projects</div>
+        </div>
+        <div class="p-6 text-center">
+          <div class="text-4xl font-black mb-1">4+</div>
+          <div class="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">Years Exp.</div>
+        </div>
+        <div class="p-6 text-center border-t md:border-t-0">
+          <div class="text-4xl font-black mb-1">10+</div>
+          <div class="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">AI Tools</div>
+        </div>
+        <div class="p-6 text-center border-t md:border-t-0">
+          <div class="text-4xl font-black mb-1">∞</div>
+          <div class="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">Curiosity</div>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-10">
+        <!-- Bio -->
+        <div class="md:col-span-2 space-y-4 text-muted-foreground leading-relaxed">
+          <p>
+            I'm an AI engineer with a passion for building systems that reason, retrieve, and respond intelligently.
+            My work spans the full stack — from designing multi-step agentic pipelines and self-correcting RAG
+            systems to shipping production-ready web applications.
+          </p>
+          <p>
+            With 4+ years of professional experience at Infosys and a growing portfolio of open-source AI
+            projects, I bridge the gap between cutting-edge research and real-world engineering. I care
+            deeply about systems that are both intelligent and reliable.
+          </p>
+        </div>
+
+        <!-- Info cards -->
+        <div class="space-y-4">
+          <div class="border border-border p-5">
+            <div class="font-mono text-[10px] tracking-widest text-muted-foreground uppercase mb-3">Education</div>
+            <p class="font-semibold text-sm">B.E. Electronics &amp; Communications</p>
+            <p class="text-sm text-muted-foreground">JNTU – Kakinada · 2017–2021</p>
+          </div>
+          <div class="border border-border p-5">
+            <div class="font-mono text-[10px] tracking-widest text-muted-foreground uppercase mb-3">Location</div>
+            <p class="font-semibold text-sm">Visakhapatnam, AP</p>
+            <p class="text-sm text-muted-foreground">Open to remote &amp; hybrid roles</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SKILLS ─────────────────────────────────────────────────────── -->
+  <section id="skills" class="py-20 px-6 relative z-10">
+    <div class="container mx-auto">
+      <div class="mb-3 font-mono text-[10px] tracking-[0.4em] text-muted-foreground uppercase">02 / Skills</div>
+      <h2 class="text-3xl font-black mb-10">Technical Skills</h2>
+      <app-skills-proficiency></app-skills-proficiency>
+    </div>
+  </section>
+
+  <!-- ─── PROJECTS ─────────────────────────────────────────────────────── -->
+  <section id="projects" class="py-20 px-6 bg-muted/40 relative z-10">
+    <div class="container mx-auto">
+      <div class="mb-3 font-mono text-[10px] tracking-[0.4em] text-muted-foreground uppercase">03 / Projects</div>
+      <h2 class="text-3xl font-black mb-10">Featured Projects</h2>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        @for (project of projects; track project.title) {
+          <div class="border border-border bg-card overflow-hidden flex flex-col group hover:border-foreground transition-colors duration-300">
+            <!-- Image — grayscale, reveal on hover -->
+            <div class="aspect-video overflow-hidden">
+              <img
+                [src]="project.image"
+                [alt]="project.title"
+                class="w-full h-full object-cover grayscale group-hover:grayscale-0 scale-100 group-hover:scale-105 transition-all duration-500"
+              />
+            </div>
+
+            <!-- Card body -->
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <h3 class="font-bold text-base leading-tight">{{ project.title }}</h3>
+                <span class="font-mono text-[10px] text-muted-foreground shrink-0">#{{ project.index }}</span>
+              </div>
+
+              <p class="text-sm text-muted-foreground leading-relaxed flex-1 mb-4">{{ project.description }}</p>
+
+              <!-- Tech tags — flat monospace, no borders -->
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                @for (tech of project.tech; track tech) {
+                  <span class="font-mono text-[10px] px-1.5 py-0.5 bg-muted text-muted-foreground">{{ tech }}</span>
+                }
+              </div>
+
+              <!-- Buttons — sharp corners, inverted primary -->
+              <div class="flex gap-2">
+                <a [href]="project.github" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 h-8 px-3 text-xs border border-border hover:bg-muted transition-colors rounded-none font-medium">
+                  <lucide-icon name="code-2" [size]="12"></lucide-icon>
+                  Code
+                </a>
+                @if (project.live) {
+                  <a [href]="project.live" target="_blank" rel="noopener noreferrer"
+                     class="inline-flex items-center gap-1.5 h-8 px-3 text-xs bg-foreground text-background hover:opacity-75 transition-opacity rounded-none font-medium">
+                    <lucide-icon name="external-link" [size]="12"></lucide-icon>
+                    Live Demo
+                  </a>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── EXPERIENCE ─────────────────────────────────────────────────── -->
+  <section id="experience" class="py-20 px-6 relative z-10">
+    <div class="container mx-auto max-w-3xl">
+      <div class="mb-3 font-mono text-[10px] tracking-[0.4em] text-muted-foreground uppercase">04 / Experience</div>
+      <h2 class="text-3xl font-black mb-10">Work Experience</h2>
+
+      <div class="space-y-4">
+        @for (exp of experience; track exp.title; let i = $index) {
+          <div class="border border-border p-6 hover:border-foreground transition-colors duration-300">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+              <div>
+                <div class="font-bold text-base">{{ exp.title }}</div>
+                <div class="font-mono text-xs text-muted-foreground mt-0.5">{{ exp.role }} · {{ exp.company }}</div>
+              </div>
+              <span class="font-mono text-xs px-3 py-1 border border-border text-muted-foreground shrink-0">
+                {{ exp.period }}
+              </span>
+            </div>
+            <p class="text-sm text-muted-foreground leading-relaxed">{{ exp.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT ─────────────────────────────────────────────────────── -->
+  <section id="contact" class="py-20 px-6 bg-muted/40 relative z-10">
+    <div class="container mx-auto">
+      <div class="mb-3 font-mono text-[10px] tracking-[0.4em] text-muted-foreground uppercase">05 / Contact</div>
+      <h2 class="text-3xl font-black mb-10">Get In Touch</h2>
+
+      <div class="grid md:grid-cols-2 gap-12 max-w-4xl">
+        <div class="space-y-6">
+          <p class="text-muted-foreground leading-relaxed">
+            Interested in collaborating on AI projects, LLM integrations, or full-stack applications?
+            Whether you have a concrete idea or just want to explore possibilities — let's talk.
+          </p>
+
+          <div class="space-y-3">
+            <div class="flex items-center gap-3 text-sm">
+              <lucide-icon name="mail" [size]="16" class="text-muted-foreground shrink-0"></lucide-icon>
+              <span>tarungurugubelli&#64;outlook.com</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm">
+              <lucide-icon name="phone" [size]="16" class="text-muted-foreground shrink-0"></lucide-icon>
+              <span>+91 9515431388</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm">
+              <lucide-icon name="map-pin" [size]="16" class="text-muted-foreground shrink-0"></lucide-icon>
+              <span>Visakhapatnam, AP</span>
+            </div>
+          </div>
+
+          <div class="border border-border p-4">
+            <p class="font-mono text-xs text-muted-foreground">
+              Open to AI consulting, freelance projects, and full-time roles.
+            </p>
+          </div>
+        </div>
+
+        <app-contact-form></app-contact-form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-6 px-6 border-t border-border relative z-10">
+    <div class="container mx-auto flex items-center justify-between">
+      <span class="font-mono text-xs text-muted-foreground">© {{ currentYear }} Tarun Gurugubelli</span>
+      <span class="font-mono text-xs text-muted-foreground">Built with Angular</span>
+    </div>
+  </footer>
+</div>
